@@ -5,6 +5,14 @@ Settig option "**--lograwdatafile**" of ebusd enables the _**buffered**_ logging
 ```
 The Problem of this mechanism is the buffering of the output: you can't watch the messages on the eBus _**just-in-time**_!
 
+See: https://github.com/john30/ebusd/blob/master/src/lib/utils/rotatefile.cpp#L83
+```
+Only flush to logfile if condition is true:
+
+83  if ((m_fileSize%1024) == 0) {
+84    fflush(m_stream);
+85  }
+```
 If option "**--lograwdatafile**" isn't set, ebusd is writing the raw-messages to the standard logfile [**/var/log/ebusd.log**] together with all other logging-output - but _**unbuffered**_!
 
 But you can watch all logging-output _**just-in-time**_ with the tail-command:
