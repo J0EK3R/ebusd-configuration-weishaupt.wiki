@@ -1,12 +1,13 @@
-Settig option "**--lograwdatafile**" to a dedicated file enables an internal _**buffered**_ logging-mechanism.
+Settig option "**--lograwdatafile**" of ebusd enables the _**buffered**_ logging-mechanism for raw-messages to a dedicated file.
 
 ```
 --lograwdatafile=FILE
 ```
+The Problem of this mechanism is the buffering of the output: you can't watch the messages on the eBus _**just-in-time**_!
 
-If option "**--lograwdatafile**" isn't set, ebusd is writing to the logfile [**/var/log/ebusd.log**] together with all logging-output - but _**unbuffered**_!
+If option "**--lograwdatafile**" isn't set, ebusd is writing the raw-messages to the standard logfile [**/var/log/ebusd.log**] together with all other logging-output - but _**unbuffered**_!
 
-You can watch the loggig-output just-in-time with the tail-command:
+But you can watch all logging-output _**just-in-time**_ with the tail-command:
 ```
 pi@fhem:~ $ tail -f /var/log/ebusd.log
 2017-06-15 11:28:46.435 [update notice] unknown MS cmd: 705109030860161c5cffffffff / 00
@@ -20,7 +21,7 @@ pi@fhem:~ $ tail -f /var/log/ebusd.log
 2017-06-15 11:28:59.695 [update notice] update hc2 Set: hotwater;-;25.00;-;-;-;-
 2017-06-15 11:28:59.899 [update notice] update hc2 Act QQ=70: 26.000;2;128;25.0;20.0;25.0;27;22;hotwater;32;0;0
 ```
-To be able to watch the messages you have to enable raw-logging by
+To enable raw-logging of ebus-messages set option "raw" with ebusctl:
 ```
 pi@fhem:~ $ ebusctl raw
 2017-06-15 11:33:39.673 [bus notice] <70f105070955ff90010080ffffffb300
@@ -36,8 +37,8 @@ pi@fhem:~ $ ebusctl raw
 2017-06-15 11:33:50.887 [update notice] update hc2 Set: hotwater;-;25.00;-;-;-;-
 2017-06-15 11:33:51.102 [update notice] update hc2 Act QQ=70: 26.000;2;128;25.0;20.0;25.0;27;23;hotwater;32;0;0
 ```
-Now you can see the raw-messages with prefix [bus notice] between all other logging-output.
-To filter output to this kind of output just use the grep command.
+Now you can see the raw-messages (with prefix [bus notice]) between all other logging-output.
+To filter output to this kind of output just pipe the output of tail to grep:
 ```
 tail -f /var/log/ebusd.log | grep "\[bus notice\]"
 ```
