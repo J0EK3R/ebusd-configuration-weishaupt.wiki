@@ -32,6 +32,7 @@ pi@fhem:~ $ tail -f /var/log/ebusd.log
 To enable raw-logging of ebus-messages set option "raw" with ebusctl:
 ```
 pi@fhem:~ $ ebusctl raw
+pi@fhem:~ $ tail -f /var/log/ebusd.log
 2017-06-15 11:33:39.673 [bus notice] <70f105070955ff90010080ffffffb300
 2017-06-15 11:33:39.873 [update notice] update hc2 Act QQ=70: 26.000;2;128;25.0;20.0;25.0;27;23;hotwater;32;0;0
 2017-06-15 11:33:39.913 [bus notice] <7051501004001a02806400093228321b1720200000cc00
@@ -60,6 +61,5 @@ pi@fhem:~ $ tail -f /var/log/ebusd.log | grep "\[bus notice\]"
 2017-06-15 11:38:07.751 [bus notice] >ff08500003db12d3bd<000300a30bb0>00
 2017-06-15 11:38:08.385 [bus notice] <30f1050709550390010080ff50ff5c00
 ```
-
 
 
