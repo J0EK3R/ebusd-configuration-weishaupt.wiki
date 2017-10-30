@@ -14,3 +14,10 @@ Acces to /dev/ttyUSB0 on TCP-Port 2001
 2001:telnet:600:/dev/ttyUSB0:9600 8DATABITS EVEN 2STOPBIT
 `
 
+My Settings for the HW Virtual Serial Port are like this
+* Log Enabled
+* Purge Buffers when Port is Opened
+* NVT Enabled
+  * Remote Port Setup
+
+_I run the HW VSP as standalone application, not as client-server application._
