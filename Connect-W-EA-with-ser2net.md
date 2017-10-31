@@ -1,6 +1,6 @@
 # WCMDiagnose
 [[/images/WCMDiagnose.00.png|WCMDiagnose]]  
-If you want to use the Weishaupt configuarion Software for Windows **WCDDiagnose** you have to use the original eBus-To-Serial Adaptor from Weishaupt called **W-EA**.
+If you want to use the Weishaupt configuarion Software for Windows **WCDDiagnose** you have to use the original eBus-To-Serial adaptor from Weishaupt called **W-EA**.
 
 Normally you have to connect the W-EA adaptor directly to you Windows PC to watch the ebus-messages or get and set some parameters.
 
