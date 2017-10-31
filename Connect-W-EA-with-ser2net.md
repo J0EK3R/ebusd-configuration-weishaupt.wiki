@@ -1,13 +1,13 @@
 # WCMDiagnose
 [[/images/WCMDiagnose.00.png|WCMDiagnose]]  
-If you want to use the Weishaupt configuarion Software for Windows **WCDDiagnose** you have to use the original eBus-To-Serial adaptor from Weishaupt called **W-EA**.
+If you want to use the Weishaupt configuration software for Windows **WCDDiagnose** you have to use the original eBus-To-Serial adaptor from Weishaupt called **W-EA**.
 
 Normally you have to connect the W-EA adaptor directly to you Windows PC to watch the ebus-messages or get and set some parameters.
 
 I have managed to connect the W-EA with a Serial-to-USB adaptor to a Raspberry 3 and offer access to the com-port by running the **ser2net** server.  
 
 # ser2net
-On the raspi you have to install **ser2net** und edit /etc/ser2net.conf like this
+On the Raspberry you have to install **ser2net** und edit /etc/ser2net.conf like this
 
 _Access to /dev/ttyUSB0 on TCP-Port 2001_  
 `
