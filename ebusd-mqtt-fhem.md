@@ -15,7 +15,7 @@ This is the default - the MQTT-broker is running on the same system.
 * `--mqttport=1883`  
 This is the default MQTT-port.
 * `--mqtttopic=ebusd/%circuit/%name/%field`  
-The default is just to set the **ebusd** prefex. This means that ebusd publishes each of it's defined message as single MQTT-topic containing all of the message's fields. The subscriber has to devide the message-structure to the single information he wants.  
+The default for this option is just to set the **ebusd** prefex, /%circuit/%name will be added automatically by ebusd. This means that ebusd publishes each of it's defined messages as single MQTT-topic containing all of the message's fields. The subscriber has to devide the message-structure to the single information he wants.  
 I am setting the topic path including the additional parameter **%field**. This means that ebusd publishes each single field of any defined message as single MQTT-topic. Now it is possible to subscribe a single field and so it is much easier to get the field's value.
 * `--mqttjson`  
 I played around with this option to publish in JSON format. The disadvantage was that I had to post-process the received messages in FHEM to get the wanted information. I was using FHEM's [expandJASON](https://fhem.de/commandref.html#expandJSON) module.  
