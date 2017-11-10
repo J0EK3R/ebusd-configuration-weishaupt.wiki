@@ -32,8 +32,43 @@ The definition in FHEM for the subscription of the topic **ebus/global/uptime** 
 ```
 defmod mqtt.ebusd.global.uptime MQTT_DEVICE
 attr mqtt.ebusd.global.uptime IODev Mosquitto
-attr mqtt.ebusd.global.uptime event-on-change-reading value
 attr mqtt.ebusd.global.uptime room Mosquitto
-attr mqtt.ebusd.global.uptime stateFormat value
 attr mqtt.ebusd.global.uptime subscribeReading_value ebusd/global/uptime
+attr mqtt.ebusd.global.uptime stateFormat value
+attr mqtt.ebusd.global.uptime event-on-change-reading value
+```
+Lets have a closer look to the definition:
+```
+defmod mqtt.ebusd.global.uptime MQTT_DEVICE
+attr mqtt.ebusd.global.uptime IODev Mosquitto
+attr mqtt.ebusd.global.uptime room Mosquitto
+```
+This is the standard, nothing special to explain.
+```
+attr mqtt.ebusd.global.uptime subscribeReading_value ebusd/global/uptime
+```
+The attribute **subscribeReading** defines the topic to subscribe.  
+**Attention** the name "value" after the underscore "_" of the attribute defines the target [reading](https://www.google.de/search?q=fhem+reading) the MQTT_DEVICE copies the received data to. In this case the name of the reading is "value". The reading "value" will contain the data.  
+```
+attr mqtt.ebusd.global.uptime stateFormat value
+```
+The attribute [stateFormat](https://blog.krannich.de/2016/11/fhem-stateformat-kurz-erklaert/) with the value "value" will display the reading "value" as state of the device.
+```
+attr mqtt.ebusd.global.uptime event-on-change-reading value
+```
+This attribute will setup the device to signal the change event only if the value of the reading "value" has changed.  
+I.e. if FHEM is logging this reading with [FileLog](https://fhem.de/commandref.html#FileLog) new entries are only added when the reading's value has changed.    
+These are many attributes to set, many line to enter for each MQTT_Device...  
+So I created a kind of template of a MQTT_Device I just have to copy.
+```
+defmod mqtt.ebusd.template MQTT_DEVICE
+attr mqtt.ebusd.template IODev Mosquitto
+attr mqtt.ebusd.template event-on-change-reading value
+attr mqtt.ebusd.template room Mosquitto
+attr mqtt.ebusd.template stateFormat value
+attr mqtt.ebusd.template subscribeReading_value ebusd/
+```
+Now you can copy the template in FHEM's command line and edit the subscription in the browser:
+```
+copy mqtt.ebusd.template mqtt.ebusd.hc1.Set.SetTemp
 ```
