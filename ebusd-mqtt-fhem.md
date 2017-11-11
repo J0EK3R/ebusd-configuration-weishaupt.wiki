@@ -1,6 +1,6 @@
 # FHEM - Home Automatisation Server
-I'm using [FHEM](https://fhem.de/) as home automatisation server.
-One of FHEM's tasks is to receive and store informations about states and temperatures of my Weishaupt heating system published by ebusd.  
+I'm using [FHEM](https://fhem.de/) as home automatisation server.  
+One of my FHEM's tasks is to receive and store informations about states and temperatures of my Weishaupt heating system published by ebusd.  
 In the past I polled these messages from FHEM with a 10-seconds-timer over an [ECMD](https://fhem.de/commandref.html#ECMD) device connected to ebusd's tcp-command-interface.  
 Now I've found a better way to get the informations: ebusd's ability to connect a MQTT-broker and publish informations.
 
