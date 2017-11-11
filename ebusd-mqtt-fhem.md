@@ -47,8 +47,8 @@ This is the standard, nothing special to explain.
 ```
 attr mqtt.ebusd.global.uptime subscribeReading_value ebusd/global/uptime
 ```
-The attribute **subscribeReading** defines the topic to subscribe.  
-**Attention** the name "value" after the underscore "_" of the attribute defines the target [reading](https://www.google.de/search?q=fhem+reading) the MQTT_DEVICE copies the received data to. In this case the name of the reading is "value". The reading "value" will contain the data.  
+The attribute **subscribeReading** defines the MQTT-topic to subscribe.  
+**!Attention!:** the name "value" after the underscore "_" of the attribute defines the target [reading](https://www.google.de/search?q=fhem+reading) the MQTT_DEVICE copies the received data to. In this case the name of the reading is "value". The reading "value" will contain the data.  
 ```
 attr mqtt.ebusd.global.uptime stateFormat value
 ```
