@@ -1,11 +1,11 @@
 # FHEM - Home Automatisation Server
 I'm using [FHEM](https://fhem.de/) as home automatisation server.
-One of FHEM's tasks is to receive and store informations about states and temperatures of my heating system published by ebusd.  
+One of FHEM's tasks is to receive and store informations about states and temperatures of my Weishaupt heating system published by ebusd.  
 In the past I polled these messages from FHEM with a 10-seconds-timer over an [ECMD](https://fhem.de/commandref.html#ECMD) device connected to ebusd's tcp-command-interface.  
-Now I've found a better way to get the informations: ebusd's ability to connect a MQTT-broker!
+Now I've found a better way to get the informations: ebusd's ability to connect a MQTT-broker and publish informations.
 
 # ebusd and MQTT
-The lates version of ebusd is able to connect an MQTT-broker. ([link](https://github.com/john30/ebusd/wiki/3.3.-MQTT-client))
+The lates version of ebusd is able to connect a MQTT-broker. ([link](https://github.com/john30/ebusd/wiki/3.3.-MQTT-client))
 
 # ebusd parameters for MQTT
 I've tried a lot to get the best setup for my needs...  
