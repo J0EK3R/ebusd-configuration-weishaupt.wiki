@@ -5,7 +5,7 @@ In the past I polled these messages from FHEM with a 10-seconds-timer over an [E
 Now I've found a better way to get the informations: ebusd's ability to connect a MQTT-broker and publish informations.
 
 # ebusd and MQTT
-The lates version of ebusd is able to connect a MQTT-broker. ([link](https://github.com/john30/ebusd/wiki/3.3.-MQTT-client))
+The latest version of ebusd is able to connect a MQTT-broker. ([link](https://github.com/john30/ebusd/wiki/3.3.-MQTT-client))
 
 # ebusd parameters for MQTT
 I've tried a lot to get the best setup for my needs...  
