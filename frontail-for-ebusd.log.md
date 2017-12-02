@@ -76,3 +76,4 @@ Warning: frontail.ebusd.service changed on disk. Run 'systemctl daemon-reload' t
 pi@raspberry:/etc/systemd/system $ sudo systemctl daemon-reload
 pi@raspberry:/etc/systemd/system $ sudo systemctl start frontail.ebusd
 ```
+[[/images/frontail.ebusd.highlight.png|frontail.ebusd]]  
