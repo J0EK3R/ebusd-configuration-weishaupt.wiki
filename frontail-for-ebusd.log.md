@@ -25,7 +25,7 @@ WorkingDirectory=/usr/bin/
 [Install]
 WantedBy=multi-user.target
 ```  
-Now you have to enable the new **service unit** **frontail** [[Beschreibung auf Deutsch](https://wiki.ubuntuusers.de/systemd/Service_Units/)]
+Now you have to enable the new **service unit** **frontail** [[English](https://www.freedesktop.org/wiki/Software/systemd/)[Deutsch](https://wiki.ubuntuusers.de/systemd/Service_Units/)]
 ```
 pi@raspberry:/ $ sudo systemctl enable frontail
 Created symlink /etc/systemd/system/multi-user.target.wants/frontail.service → /etc/systemd/system/frontail.service.
