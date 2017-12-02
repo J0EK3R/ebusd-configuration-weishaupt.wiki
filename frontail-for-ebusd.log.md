@@ -45,3 +45,27 @@ pi@raspberry:/ $ sudo service frontail.ebusd start
 It is possible to run multiple service instances of **frontail** to stream other files to the browser.  
 Just create another **service unit** - i.e. frontail.messages to stream /var/log/messages.  
 **Attention:** _be shure to configure another http-port!_
+
+## frontail Highlighting
+It is possible to enable highlighting of defined words or even lines.  
+I have created highligh-definitions for the ebusd-logfile.  
+
+First create a directory /etc/frontail
+```
+pi@fhem:/ $ sudo mkdir /etc/frontail
+``` 
+Then create the definition file for the ebusd-log with an editor:  
+_/etc/frontail/ebusd.json_
+```
+{
+    "lines": {
+        "err": "color: red;"
+    }
+}
+```
+  
+Then you have to add the highlight-parameter to the frontail service.  
+Change the _ExecStart_ for die **service unit** like this:  
+```
+ExecStart=/usr/bin/frontail -p 9001 -l 2000 -n 200 --ui-highlight --ui-highlight-preset /etc/frontail/ebusd /var/log/ebusd.log
+```
