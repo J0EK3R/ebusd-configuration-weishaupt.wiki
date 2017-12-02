@@ -68,4 +68,11 @@ Then you have to add the highlight-parameter to the frontail service.
 Change the _ExecStart_ for die **service unit** like this:  
 ```
 ExecStart=/usr/bin/frontail -p 9001 -l 2000 -n 200 --ui-highlight --ui-highlight-preset /etc/frontail/ebusd.json /var/log/ebusd.log
+```  
+After a change in the **service unit** you have to restart the service:  
+```
+pi@raspberry:/etc/systemd/system $ sudo systemctl stop frontail.ebusd
+Warning: frontail.ebusd.service changed on disk. Run 'systemctl daemon-reload' to reload units.
+pi@raspberry:/etc/systemd/system $ sudo systemctl daemon-reload
+pi@raspberry:/etc/systemd/system $ sudo systemctl start frontail.ebusd
 ```
