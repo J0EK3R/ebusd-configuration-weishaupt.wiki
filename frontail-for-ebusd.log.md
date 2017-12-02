@@ -1,6 +1,7 @@
 # frontail
 [frontail](https://www.npmjs.com/package/frontail) is a pretty nice tool for streaming logfiles to the browser.  
 I use it to watch ebusd's logfile from my laptop.  
+[[/images/frontail.ebusd.png|frontail.ebusd]]  
 
 ## Installation
 To install **frontail** just enter the following command as superuser:  
