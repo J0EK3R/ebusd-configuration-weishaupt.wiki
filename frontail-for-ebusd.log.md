@@ -71,9 +71,9 @@ ExecStart=/usr/bin/frontail -p 9001 -l 2000 -n 200 --ui-highlight --ui-highlight
 ```  
 After a change in the **service unit** you have to restart the service:  
 ```
-pi@raspberry:/etc/systemd/system $ sudo systemctl stop frontail.ebusd
+pi@raspberry:/ $ sudo systemctl stop frontail.ebusd
 Warning: frontail.ebusd.service changed on disk. Run 'systemctl daemon-reload' to reload units.
-pi@raspberry:/etc/systemd/system $ sudo systemctl daemon-reload
-pi@raspberry:/etc/systemd/system $ sudo systemctl start frontail.ebusd
+pi@raspberry:/ $ sudo systemctl daemon-reload
+pi@raspberry:/ $ sudo systemctl start frontail.ebusd
 ```
 [[/images/frontail.ebusd.highlight.png|frontail.ebusd]]  
