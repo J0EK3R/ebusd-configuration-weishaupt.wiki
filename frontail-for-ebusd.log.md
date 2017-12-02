@@ -1,6 +1,7 @@
 # frontail
 [frontail](https://www.npmjs.com/package/frontail) is a pretty nice tool for streaming logfiles to the browser.  
 I use it to watch ebusd's logfile from my laptop.  
+
 [[/images/frontail.ebusd.png|frontail.ebusd]]  
 
 ## Installation
@@ -29,12 +30,12 @@ WorkingDirectory=/usr/bin/
 [Install]
 WantedBy=multi-user.target
 ```  
-Now you have to enable the new **service unit** **frontail** [[English](https://www.freedesktop.org/wiki/Software/systemd/)|[Deutsch](https://wiki.ubuntuusers.de/systemd/Service_Units/)]
+Now you have to enable the new **service unit** _frontail_ [[English](https://www.freedesktop.org/wiki/Software/systemd/)|[Deutsch](https://wiki.ubuntuusers.de/systemd/Service_Units/)]
 ```
 pi@raspberry:/ $ sudo systemctl enable frontail.ebusd
 Created symlink /etc/systemd/system/multi-user.target.wants/frontail.ebusd.service → /etc/systemd/system/frontail.ebusd.service.
 ```  
-Now frontail will start automatically with your system.  
+Now **frontail** will start automatically as **service** with your system.  
 To start the service manually just enter this command
 ```
 pi@raspberry:/ $ sudo service frontail.ebusd start
