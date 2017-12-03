@@ -66,6 +66,7 @@ _/etc/frontail/ebusd.json_
   
 Then you have to add the highlight-parameter to the frontail service.  
 Change the _ExecStart_ for die **service unit** like this:  
+_/etc/systemd/system/frontail.ebusd.service_
 ```
 ExecStart=/usr/bin/frontail -p 9001 -l 2000 -n 200 --ui-highlight --ui-highlight-preset /etc/frontail/ebusd.json /var/log/ebusd.log
 ```  
