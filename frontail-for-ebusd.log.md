@@ -59,7 +59,8 @@ _/etc/frontail/ebusd.json_
 ```
 {
     "lines": {
-        "err": "color: red;"
+        "err": "color: red;",
+        "[bus notice]": "background-color: lightblue; color: black;"
     }
 }
 ```
